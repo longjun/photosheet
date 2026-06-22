@@ -17,4 +17,11 @@ describe('school portfolio template', () => {
     const ids = schoolPortfolio.slots.map((slot) => slot.id)
     expect(new Set(ids).size).toBe(ids.length)
   })
+
+  it('vertically centers the complete layout including labels', () => {
+    const top = Math.min(...schoolPortfolio.slots.map((slot) => slot.y))
+    const bottom = Math.max(...schoolPortfolio.slots.map((slot) => slot.y + slot.height + 2 + 5))
+
+    expect((top + bottom) / 2).toBe(schoolPortfolio.paper.height / 2)
+  })
 })
